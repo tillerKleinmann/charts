@@ -1,0 +1,29 @@
+Google AI Prompt:
+How to realize a compact closed orientable hyperbolic manifold of genus two as an algebraic variety in five-dimensional Euclidean space?
+
+Papers:
+GEOMETRIC STRUCTURES, THE GROMOV ORDER, KODAIRA DIMENSIONS AND SIMPLICIAL VOLUME
+CHRISTOFOROS NEOFYTIDIS AND WEIYI ZHANG
+2021
+
+Hyperbolic manifolds according to Thurston and Jørgensen
+MICHAEL GROMOV
+1979
+
+Ideal simplices and double-simplices, their non-orientable hyperbolic manifolds, cone manifolds and orbifolds with Dehn type surgeries and graphic analysis
+E. Molnár, I. Prok & J. Szirmai
+2021
+
+Applications of Hyperbolic Geometry
+Boris Springborn
+https://www3.math.tu-berlin.de/geometrie/Lehre/SS21/AppHypGeo/#:~:text=The%20Uniformization%20Theorem%20of%20complex%20analysis%20says,action%20of%20a%20discrete%20group%20of%20isometries.
+
+Geometry on Surfaces, a Source for Mathematical Developments
+Norbert A’Campo & Athanase Papadopoulos
+2024
+
+Introduction to Hyperbolic Geometry and Fuchsian Groups
+Lydia Wegerman Gemzöe
+2021
+
+https://en.wikipedia.org/wiki/Algebraic_variety
