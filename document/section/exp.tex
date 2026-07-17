@@ -1,4 +1,4 @@
-\section{Exponentialabbildung}
+\section{Exponentialabbildung und Varianten}
 
 Geodätengleichung (konstante Geschwindigkeit) für $ x $:
 \begin{align}
@@ -8,3 +8,20 @@ Geodätengleichung (konstante Geschwindigkeit) für $ x $:
     =
     0
 \end{align}
+
+Gibt man die geodätische Krümmung einer Kurve $ \gamma \colon I \to M $
+als Funktion $ \ka \colon I \to \nrR $ vor,
+so wird die Kurve beschrieben durch die Differentialgleichung
+\begin{align}
+    \frac{\ka}{\sqrt{\det g}}
+    =
+    \left( \ga_1'' + \sum_{i,j=1,2} \Ga_{ij}^1 \ga_i' \ga_j' \right) \cdot \ga_2'
+    -
+    \left( \ga_2'' + \sum_{i,j=1,2} \Ga_{ij}^2 \ga_i' \ga_j' \right) \cdot \ga_1'
+\end{align}
+mit Startbedingungen.
+
+Mit Hilfe eines elliptischen Koordinatensystems
+und der Übertragung der geodätischen Krümmung
+von den Koordinatenlinien kann man zwischen
+den Fermikoordinaten und der Exponentialabbildung interpolieren.

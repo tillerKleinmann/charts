@@ -1,0 +1,82 @@
+\section{Holomorphisierung komplexer Funktionen}
+
+Wir betrachten eine hinreichend glatte Funktion $ F \colon \Om \to \nrC $
+auf einem Gebiet $ \Om $ in der komplexen Ebene.
+Die Funktion $ F $ soll nun zu einer
+holomorphen Funktion $ \widetilde{F} $ modifiziert werden,
+wobei sich diese Modifikation aus einem Punkt $ p \in \Om $ heraus entwickelt.
+Wir können dabei ohne Einschränkungen $ p = 0 $ annehmen.
+
+\subsection{Holomorphisierung mittels Wirtinger-Kalkül}
+
+Aus einer komplexwertigen Potenzreihe in zwei reellen Veränderlichen
+kann durch eine einfache Modifikation eine holomorphe Potenzreihe
+in einer komplexen Veränderlichen gemacht werden:
+Betrachte eine Potenzreihe
+\begin{align}
+    \sum_{k,l=0}^\infty c_{k,l} x^k y^l
+\end{align}
+mit positivem Konvergenzradius
+in zwei reellen Variablen $ x $ und $ y $,
+aber mit komplexen Koeffizienten $ c_{k,l} \in \nrC $.
+Mit der komplexen und der komplexkonjugierten Veränderlichen $ z = x + \imu y $
+und $ \bar{z} = x - \imu y $, erhält man das gleiche Resultat mit der Reihe
+\begin{align}
+    \sum_{k,l=0}^\infty d_{k,l} z^k \bar{z}^l
+\end{align}
+vermöge der Ersetzungen
+\begin{align}
+    x = \frac{ z + \bar{z} }{2}
+    ~\text{und}~
+    y = \frac{ z - \bar{z} }{2\imu}
+    .
+\end{align}
+Die {\em holomorphierte Reihe} ist dann gegeben durch
+\begin{align}
+    \sum_{n=0}^\infty d_{n,0} z^n
+\end{align}
+Die Koeffizienten $ d_{n,0} $ enthält man aus der Formel
+\begin{align}
+    d_{n,0}
+    &=
+    \frac{1}{2^n} \sum_{k+l=n} (-\imu)^l c_{k,l}
+    .
+\end{align}
+Dies folgt aus der Nebenrechnung
+\begin{align}
+    x^k y^l
+    =
+    \left( \frac{z+\bar{z}}{2} \right)^k
+    \left( \frac{z-\bar{z}}{2\imu} \right)^l
+    =
+    \frac{z^{k+l}}{2^{k+l}\imu^l} + \bar{z} \cdot p(z)
+    .
+\end{align}
+
+
+\subsection{Methode der analytischen Fortsetzung}
+
+Sei $ K $ ein Kreisscheibe vom Radius $ r $ die um $ p $ zentriert ist
+und ganz in $ \Om $ liegt.
+Dann ist die Einschränkung $ F\rvert_{\partial K} $ von $ F $
+auf den Randkreis $ \partial K $ wohldefiniert
+und es gibt genau eine analytische Funktion $ \widetilde{F}_r $
+auf dem Komplement $ \Om \setm K $,
+sodass diese stetig mit der Funktion $ F\rvert_{\partial K} $ anschließt.
+Dies Funktion ist gegeben durch die Laurent-Reihe
+\begin{align}
+    F_r(z)  &\coloneq  \sum_{k\in\nrZ} c_{k,r} z^k
+    &\text{mit}&&
+    c_{k,r}  &\coloneq
+    \frac{1}{2\pi\imu} \ccwint_{\partial K} \frac{ F( z ) }{ z^{k+1} } \intd{z}
+    .
+\end{align}
+Der Grenzwert für $ r \dto 0 $ liefert dann die Funktion
+\begin{align}
+    \widetilde{F}( z )  \coloneq  \lim_{r\dto0} \widetilde{F}_r( z )
+    ,
+\end{align}
+wobei im Grenzwert $ c_{k,r} \to 0 $ für $ k < 0 $ gilt,
+man also eine um Null konvergente Potenzreihe erhält.
+
+Diese Methode stimmt mit der ursprünglichen Methode überein.

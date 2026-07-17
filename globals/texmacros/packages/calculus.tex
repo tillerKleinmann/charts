@@ -1,0 +1,25 @@
+\font\f=cmbsy7 at2.5pt
+\def\ointctrclockwise{\mathop
+   {\oint \kern-4.46pt\raise1.8pt\hbox{%
+    \rlap{\f\char"5E}\kern.1pt\rlap{\f\char"5E}}}\limits}
+
+\newcommand{\pdfrac}[2]{\frac{\partial #1}{\partial #2}}
+
+
+
+%\DeclareSymbolFont{additionalsymbols}{OMS}{txsy}{m}{n}
+%\SetSymbolFont{additionalsymbols}{bold}{OMS}{txsy}{bx}{n}
+
+\DeclareSymbolFont{largesymbolsA}{U}{txexa}{m}{n}
+\SetSymbolFont{largesymbolsA}{bold}{U}{txexa}{bx}{n}
+
+\DeclareMathSymbol{\ccwoint}{\mathop}{largesymbolsA}{10}
+
+% \re@DeclareMathSymbol{\ointctrclockwiseop}{\mathop}{largesymbolsA}{10}
+%    \def\ointctrclockwise{\ointctrclockwiseop\nolimits}
+
+
+
+%\newcommand{\ccwint}{\ointctrclockwise}
+\newcommand{\ccwint}{\ccwoint}
+%\newcommand{\ccwint}{\oint}
