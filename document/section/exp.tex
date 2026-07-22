@@ -19,9 +19,89 @@ so wird die Kurve beschrieben durch die Differentialgleichung
     -
     \left( \ga_2'' + \sum_{i,j=1,2} \Ga_{ij}^2 \ga_i' \ga_j' \right) \cdot \ga_1'
 \end{align}
-mit Startbedingungen.
+mit Anfangsbedingungen $ \ga(0) $ und $ \ga'(0) $.
 
 Mit Hilfe eines elliptischen Koordinatensystems
 und der Übertragung der geodätischen Krümmung
 von den Koordinatenlinien kann man zwischen
 den Fermikoordinaten und der Exponentialabbildung interpolieren.
+
+\subsection{Elliptische Koordinaten}
+
+
+\begin{subequations}
+    \begin{align}
+        x  &=  c \cosh(\xi) \cos(\eta)
+        \\
+        y  &=  c \sinh(\xi) \sin(\eta)
+    \end{align}
+\end{subequations}
+mit $ \xi \in \nrRpn $ und $ \eta \in \nrR / 2\pi\nrZ $.
+Hier ist das Intervall $ \itv{-c}{c} $ in $ \nrR^2 $ das Grenzintervall.
+
+\begin{subequations}
+    \begin{align}
+        B
+        &=
+        x^2 + y^2 - c^2
+        ,
+        \\
+        p
+        &=
+        \frac{ \sqrt{ B^2 + 4c^2y^2 } - B }{ 2 c^2 }
+        ,&
+        q
+        &=
+        \frac{ \sqrt{ B^2 + 4c^2y^2 } + B }{ 2 c^2 }
+        ,
+        \\
+        \eta_0  &=  \arcsin\left( \sqrt{ p } \right)
+        ,&
+        \eta
+        &=
+        \begin{cases}
+            \eta_0  &\text{if $ x,y \geq 0 $,}
+            \\
+            \pi - \eta_0  &\text{if $ x < 0 $, $ y \geq 0 $,}
+            \\
+            \pi + \eta_0  &\text{if $ x \leq 0 $, $ y < 0 $,}
+            \\
+            2\pi - \eta_0  &\text{if $ x > 0 $, $ y < 0 $,}
+        \end{cases}
+        \\
+        \xi
+        &=
+        \frac12 \log\left( 1 + 2q + 2\sqrt{ q^2 + q } \right)
+        .
+    \end{align}
+\end{subequations}
+
+\subsection{Parabolische Koordinaten}
+
+\begin{subequations}
+    \begin{align}
+        x
+        &=
+        \si \mult \ta
+        \\
+        y
+        &=
+        \frac{ \ta^2 - \si^2 }{ 2 }
+    \end{align}
+\end{subequations}
+
+\begin{subequations}
+    \begin{align}
+        r
+        &=
+        \sqrt{ x^2 + y^2 }
+        \\
+        \si
+        &=
+        \operatorname{sign}(x) \mult \sqrt{ r - y }
+        \\
+        \ta
+        &=
+        \sqrt{ r + y }
+    \end{align}
+\end{subequations}
