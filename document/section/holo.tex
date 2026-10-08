@@ -49,8 +49,8 @@ Dies folgt aus der Nebenrechnung
     \left( \frac{z+\bar{z}}{2} \right)^k
     \left( \frac{z-\bar{z}}{2\imu} \right)^l
     =
-    (-\imu)^l \left( \frac{z}{2} \right)^{k+l} + \bar{z} \cdot p(z)
-    &&&\text{mit $ p \in \nrC[z] $.}
+    (-\imu)^l \left( \frac{z}{2} \right)^{k+l} + \bar{z} \cdot p(z,\bar{z})
+    &&&\text{mit $ p \in \nrC[z,\bar{z}] $.}
 \end{align}
 
 
@@ -80,3 +80,787 @@ wobei im Grenzwert $ c_{k,r} \to 0 $ für $ k < 0 $ gilt,
 man also eine um Null konvergente Potenzreihe erhält.
 
 Diese Methode stimmt mit der ursprünglichen Methode überein.
+
+
+
+\newpage
+\subsection{Konforme Metrik}
+
+
+Berechnungen aus Diagmet.
+
+
+Eine Metrik in {\em isothermen Koordinaten},
+kurz, eine {\em konforme Metrik}, hat die Gestalt
+\begin{align}
+    (g_{ij})
+    =
+    \la^2 \mult
+    \begin{pmatrix}
+        1 & 0 \\ 0 & 1
+    \end{pmatrix}
+    =
+    \frac{1}{\mu^2} \mult
+    \begin{pmatrix}
+        1 & 0 \\ 0 & 1
+    \end{pmatrix}
+    =
+    \rme^{2\ps} \mult
+    \begin{pmatrix}
+        1 & 0 \\ 0 & 1
+    \end{pmatrix}
+    \label{eq:conf}
+\end{align}
+mit positiven glatten Funktionen $ \la $, $ \mu $
+und einer glatten Funktion $ \ps $
+auf $ \Om $ für $ i = 1,2 $.
+Die Formeln für die Christoffelsymbole vereinfachen sich zu
+\begin{align}
+    \Ga_{ij}^k
+    =
+    \begin{cases}
+        \dfrac{ \partial_k \la }{ \la }
+        =
+        -\dfrac{ \partial_k \mu }{ \mu }
+        =
+        \partial_k \ps
+        &\text{falls $ i = j = k $,}\\[2ex]
+        \dfrac{ \partial_l \la }{ \la }
+        =
+        -\dfrac{ \partial_l \mu }{ \mu }
+        =
+        \partial_l \ps
+        &\text{falls $ i \neq j $,}\\[2ex]
+        -\dfrac{ \partial_k \la }{ \la }
+        =
+        \dfrac{ \partial_k \mu }{ \mu }
+        =
+        -\partial_k \ps
+        &\text{falls $ i = j \neq k $,}
+    \end{cases}
+\end{align}
+mit der Notation aus Gleichung \eqref{eq:12ind}.
+Die Gaußkrümmung ist
+\begin{subequations}
+    \begin{align}
+        K
+        &=
+        -\frac{\Delta\log\la}{\la^2}
+        &&=
+        \frac{ (\nabla\la)^2 - \la\Delta\la }
+        { \la^4 }
+        \\
+        &=
+        \mu^2\Delta\log\mu
+        &&=
+        \mu\Delta\mu - (\nabla\mu)^2
+        \\
+        &=
+        - \frac{ \Delta \ps }{ \rme^{2\ps} }
+        .
+    \end{align}
+\end{subequations}
+Geodätische Krümmungen der Parameterlinien:
+\begin{subequations}
+    \begin{align}
+        \ka_{\rmg,1}
+        &=
+        \frac{\partial_2\la}{\la^2}
+        =
+        -\partial_2\mu
+        =
+        -\frac{\partial_2\ps}{\rme^\ps}
+        \\
+        \ka_{\rmg,2}
+        &=
+        -\frac{\partial_1\la}{\la^2}
+        =
+        \partial_1\mu
+        =
+        \frac{\partial_1\ps}{\rme^\ps}
+    \end{align}
+\end{subequations}
+
+\newpage
+\subsection{Herleitung von ConfExp}
+
+Die Geodätengleichung hat dann die Form
+\begin{subequations}
+    \begin{align}
+        \ddot{x}
+        +
+        \partial_x \ps \mult \left( ( \dot{x} )^2 - ( \dot{y} )^2 \right)
+        +
+        \partial_y \ps \mult 2 \dot{x} \dot{y}
+        &=
+        0
+        ,
+        \\
+        \ddot{y}
+        +
+        \partial_y \ps \mult \left( ( \dot{y} )^2 - ( \dot{x} )^2 \right)
+        +
+        \partial_x \ps \mult 2 \dot{x} \dot{y}
+        &=
+        0
+    \end{align}
+\end{subequations}
+oder, in komplexer Schreibweise, mit $ \dot{z} = \dot{x} + \imu\dot{y} $:
+\begin{align}
+    \ddot{z} + 2 \cdot \partial_z\ps  \cdot \dot{z}^2
+    =
+    0
+    .
+\end{align}
+Dies ergibt für jede Richtung $ v \in \mathbb{S}^1 $
+und die Richtungsableitungen $ \partial_vE $ und $ \partial_v^2E $
+der Exponentialfunktion
+\begin{align}
+    \partial_v^2E + 2 \cdot \partial_z\ps  \cdot (\partial_vE)^2
+    =
+    0
+    &&&\text{at the origin}
+    .
+\end{align}
+Da $ \partial_v^2 E $ und $ 2 \cdot \partial_z\ps  \cdot (\partial_vE)^2 $
+quadratische Formen sind, liefert eine Polarisierung:
+\begin{align}
+    \partial_v\partial_u E
+    +
+    2 \cdot \partial_z\ps \cdot \partial_vE \cdot \partial_uE
+    =
+    0
+    .
+\end{align}
+Und somit
+\begin{align}
+    \partial^2_zE + 2 \cdot \partial_z\ps \cdot ( \partial_zE )^2
+    \overset{z\to0}{\longrightarrow}
+    0
+    .
+\end{align}
+Nächste Ableitung davon ist
+\begin{align}
+    &\partial_z^3 E
+    +
+    2 \cdot \partial_z^2 \ps \cdot ( \partial_z E )^2
+    +
+    4 \cdot \partial_z \ps \cdot \partial_z^2 E \cdot \partial_z E
+    \\
+    &=
+    \partial_z^3 E
+    +
+    2 \cdot \partial_z^2 \ps \cdot ( \partial_z E )^2
+    -
+    8 \cdot ( \partial_z \ps )^2 \cdot ( \partial_z E )^3
+\end{align}
+Insbesondere hat man damit
+\begin{subequations}
+    \begin{align}
+        E(0)
+        &=
+        p
+        \\
+        \partial_z E(0)
+        &=
+        1
+        \\
+        \partial_z^2 E(0)
+        &=
+        -2 \cdot \partial_z\ps(0)
+        \\
+        \partial_z^3 E(0)
+        &=
+        -2 \cdot \partial_z^2\ps(0)
+        +
+        8 \cdot ( \partial_z\ps(0) )^2
+    \end{align}
+\end{subequations}
+Mit anderer Notation $ E_k \coloneq \partial_z^kE(0) $,
+$ \ps_k \coloneq \partial_z^k\ps(0) $ und weiterer Relation:
+\begin{subequations}
+    \begin{align}
+        E_0
+        &=
+        p
+        \\
+        E_1
+        &=
+        1
+        \\
+        E_2
+        &=
+        -2\ps_1
+        \\
+        E_3
+        &=
+        - 2\ps_2 + 8\ps_1^2
+        \\
+        E_4
+        &=
+        -2\ps_3 + 24\ps_1\ps_2 - 48\ps_1^3
+    \end{align}
+\end{subequations}
+% Rekursionsrelation:
+% \begin{align}
+%     E_{n+1}
+%     =
+%     \partial_zE_n - 2n\ps_1E_n
+% \end{align}
+
+
+
+\newpage
+\subsection{Mit anderer Notation ein paar Experimente}
+
+\begin{center}
+    \begin{tabular}{cccc}
+        $ijk$ &
+        $ \sfGa_{il}^x\sfGa_{jk}^l $ & $ \sfGa_{il}^x\sfGa_{jk}^l $ &
+        $ \partial_i \sfGa_{jk}^x $
+        \\[1ex]
+        \hline
+        &&&\\
+        $xxx$ & $ \ps_x^2 - \ps_y^2 $ & $ \ps_x^2 - \ps_y^2 $ & $  \ps_{xx} $
+        \\[1ex]
+        $xxy$ & $ 2\ps_x\ps_y $       & $ 2\ps_x\ps_y $       & $  \ps_{xy} $
+        \\[1ex]
+        $xyx$ & $ 2\ps_x\ps_y $       & $ 2\ps_x\ps_y $       & $  \ps_{xy} $
+        \\[1ex]
+        $xyy$ & $ \ps_y^2 - \ps_x^2 $ & $ \ps_y^2 - \ps_x^2 $ & $ -\ps_{xx} $
+        \\[1ex]
+        $yxx$ & $ 2\ps_x\ps_y $       & $ 2\ps_x\ps_y $       & $  \ps_{xy} $
+        \\[1ex]
+        $yxy$ & $ \ps_y^2 - \ps_x^2 $ & $ \ps_y^2 - \ps_x^2 $ & $  \ps_{yy} $
+        \\[1ex]
+        $yyx$ & $ \ps_y^2 - \ps_x^2 $ & $ \ps_y^2 - \ps_x^2 $ & $  \ps_{yy} $
+        \\[1ex]
+        $yyy$ & $ -2\ps_x\ps_y $      & $ -2\ps_x\ps_y $      & $ -\ps_{xy} $
+    \end{tabular}
+    
+    \vspace{4ex}
+
+    \begin{tabular}{ccc}
+        $ijk$ &
+        $ \sfGa_{il}^x\sfGa_{jk}^l = \sfGa_{il}^x\sfGa_{jk}^l $ &
+        $ \partial_i \sfGa_{jk}^x $
+        \\[1ex]
+        \hline
+        &&\\
+        $xxx$ & $ \ps_x^2 - \ps_y^2 $ & $  \ps_{xx} $
+        \\[1ex]
+        $xxy$ & $ 2\ps_x\ps_y $       & $  \ps_{xy} $
+        \\[1ex]
+        $xyy$ & $ \ps_y^2 - \ps_x^2 $ & $ -\ps_{xx} $
+        \\[1ex]
+        $yxx$ & $ 2\ps_x\ps_y $       & $  \ps_{xy} $
+        \\[1ex]
+        $yxy$ & $ \ps_y^2 - \ps_x^2 $ & $  \ps_{yy} $
+        \\[1ex]
+        $yyy$ & $ -2\ps_x\ps_y $      & $ -\ps_{xy} $
+    \end{tabular}
+    
+    \vspace{4ex}
+
+    \begin{tabular}{ccc}
+        $ijk$ &
+        $ \operatorname{Sym} \sfGa_{il}^x\sfGa_{jk}^l $ &
+        $ \operatorname{Sym} \partial_i \sfGa_{jk}^x $
+        \\[1ex]
+        \hline
+        &&\\
+        $xxx$ & $ \ps_x^2 - \ps_y^2 $ & $  \ps_{xx} $
+        \\[1ex]
+        $xxy$ & $ 2\ps_x\ps_y $       & $  \ps_{xy} $
+        \\[1ex]
+        $xyy$ & $ \ps_y^2 - \ps_x^2 $ & $  -\ps_{xx}  +  \tfrac23( \ps_{yy} + \ps_{xx} ) $
+        \\[1ex]
+        $yyy$ & $ -2\ps_x\ps_y $      & $ -\ps_{xy} $
+    \end{tabular}
+
+    \vspace{4ex}
+
+    \begin{tabular}{ccc}
+        $ijk$ &
+        $ \operatorname{Sym} \sfGa_{il}^x\sfGa_{jk}^l $ &
+        $ \operatorname{Sym} \partial_i \sfGa_{jk}^x $
+        \\[1ex]
+        \hline
+        &&\\
+        $xxx$ & $ \ps_x^2 - \ps_y^2 $ & $ ( \ps_{xx} - \ps_{yy} ) + \ps_{yy} $
+        \\[1ex]
+        $xxy$ & $ 2\ps_x\ps_y $       & $  2\ps_{xy} - \ps_{xy} $
+        \\[1ex]
+        $xyy$ & $ \ps_y^2 - \ps_x^2 $ & $  ( \ps_{yy} - \ps_{xx} )  +  \tfrac13( 2\ps_{xx} - \ps_{yy} ) $
+        \\[1ex]
+        $yyy$ & $ -2\ps_x\ps_y $      & $ -2\ps_{xy} + \ps_{xy} $
+    \end{tabular}
+
+\end{center}
+    
+\newpage
+\begin{center}
+
+    \begin{tabular}{cc}
+        $ijk$ &
+        $ \operatorname{Sym}\left( 2\sfGa_{il}^x\sfGa_{jk}^l\sfGa_{il}^x \sfGa_{jk}^l
+        -
+        \partial_i \sfGa_{jk}^x \right) $
+        \\[1ex]
+        \hline
+        &\\
+        $xxx$ &
+        $ 2( \ps_x^2 - \ps_y^2 )  -  \ps_{xx} $
+        \\[1ex]
+        $xxy$ &
+        $ 4\ps_x\ps_y  -  \ps_{xy} $
+        \\[1ex]
+        $xyy$ &
+        $ 2( \ps_y^2 - \ps_x^2 )  -  \tfrac13( 2\ps_{yy} - \ps_{xx} ) $
+        \\[1ex]
+        $yyy$ &
+        $ -4\ps_x\ps_y  +  \ps_{xy} $
+    \end{tabular}
+
+    \vspace{4ex}
+    
+    \begin{tabular}{cc}
+        $ijk$ &
+        $ \operatorname{Sym}\left( -\sfGa_{il}^x\sfGa_{jk}^l\sfGa_{il}^x \sfGa_{jk}^l
+        -
+        \partial_i \sfGa_{jk}^x \right) $
+        \\[1ex]
+        \hline
+        &\\
+        $xxx$ &
+        $ -2( \ps_x^2 - \ps_y^2 )  -  \ps_{xx} $
+        \\[1ex]
+        $xxy$ &
+        $ -4\ps_x\ps_y  +  \ps_{xy} $
+        \\[1ex]
+        $xyy$ &
+        $ -2( \ps_y^2 - \ps_x^2 )  -  \tfrac13( 2\ps_{yy} - \ps_{xx} ) $
+        \\[1ex]
+        $yyy$ &
+        $ 4\ps_x\ps_y  +  \ps_{xy} $
+    \end{tabular}
+\end{center}
+
+% \newpage
+% Geodätengleichung
+% \begin{align}
+%     \ddot{x} + \ps_x ( \dot{x}^2 - \dot{y}^2 ) + \ps_y 2 \dot{x} \dot{y}
+%     &=
+%     0
+%     \\
+%     \ddot{y} + \ps_y ( \dot{y}^2 - \dot{x}^2 ) + \ps_x 2 \dot{x} \dot{y}
+%     &=
+%     0
+% \end{align}
+
+% Term dritter Ordnung in der Exponentialabbildung:
+% \begin{align}
+%     2( \ps_x^2 - \ps_y^2 ) ( x^3 - 3xy^2 ) + 2\ps_x\ps_y ( xy^2 - y^3 )
+%     +
+%     \ps_{xx}( x^3 - xy^2 ) + \ps_{xy}( 3x^2y - y^3 ) + \ps_{yy} 2 xy^2
+%     \\
+%     2( \ps_x^2 - \ps_y^2 ) ( x^3 - 3xy^2 ) + 2\ps_x\ps_y ( xy^2 - y^3 )
+%     +
+%     \ps_{xx}( x^3 - 3xy^2 ) + \ps_{xy}( 3x^2y - y^3 )
+%     + ( \ps_{xx} + \ps_{yy} ) 2 xy^2
+%     \\
+%     2( \ps_x^2 - \ps_y^2 ) ( x^3 - 3xy^2 ) + 2\ps_x\ps_y ( xy^2 - y^3 )
+%     +
+%     ( \ps_{xx} - \ps_{yy} )( x^3 - 3xy^2 ) + \ps_{xy}( 3x^2y - y^3 )
+%     + \ps_{xx} 2xy^2
+%     + \ps_{yy} x( x^2 - y^2 )
+% \end{align}
+
+% Term dritter Ordnung in der Exponentialabbildung (nur der zweite Part):
+% \begin{align}
+%     &\ps_{xx}( x^3 - xy^2 ) + \ps_{xy}( 3x^2y - y^3 ) + \ps_{yy} 2 xy^2
+%     \\
+%     &\ps_{xx}( x^3 - 3xy^2 ) + \ps_{xy}( 3x^2y - y^3 )
+%     + ( \ps_{xx} + \ps_{yy} ) 2 xy^2
+%     \\
+%     &
+%     \underbrace{( \ps_{xx} - \ps_{yy} )( x^3 - 3xy^2 )
+%     +
+%     \ps_{xy}( 3x^2y - y^3 )}_{{}= 4\Re( \ps_{zz} z^3 )~\text{(konformer Anteil)}}
+%     +
+%     \underbrace{\ps_{xx} 2xy^2
+%     +
+%     \ps_{yy} x( x^2 - y^2 )}_{\text{Rest...}}
+% \end{align}
+
+% \begin{subequations}
+%     \begin{align}
+%         &4\Re( ( 2\ps_z^2 + \ps_{zz} ) z^3 )
+%         +
+%         \ps_{xx} 2xy^2 + \ps_{yy} x( x^2 - y^2 )
+%         \\
+%         &4\Im( ( 2\ps_z^2 + \ps_{zz} ) z^3 )
+%         +
+%         \ps_{yy} 2x^2y + \ps_{xx} y( y^2 - x^2 )
+%     \end{align}
+% \end{subequations}
+
+% Exp, Term 3:
+% \begin{subequations}
+%     \begin{align}
+%         4\Re( ( 2\ps_z^2 - \ps_{zz} ) \cdot z^3 )
+%         &+
+%         ( 2\ps_{xx} - \ps_{yy} ) \cdot xy^2 + \ps_{yy} \cdot x^3
+%         \\
+%         4\Im( ( 2\ps_z^2 - \ps_{zz} ) \cdot z^3 )
+%         &+
+%         ( 2\ps_{yy} - \ps_{xx} ) \cdot x^2y + \ps_{xx} \cdot y^3
+%     \end{align}
+% \end{subequations}
+
+% Log, Term 3:
+% \begin{subequations}
+%     \begin{align}
+%         -4\Re\left( ( \ps_z^2 + \ps_{zz} ) \cdot z^3 \right)
+%         &+
+%         ( 2\ps_{xx} - \ps_{yy} ) \cdot xy^2 + \ps_{yy} \cdot x^3
+%         \\
+%         -4\Im\left( ( \ps_z^2 + \ps_{zz} ) \cdot z^3 \right)
+%         &+
+%         ( 2\ps_{yy} - \ps_{xx} ) \cdot x^2y + \ps_{xx} \cdot y^3
+%     \end{align}
+% \end{subequations}
+
+
+\newpage
+Terms:
+\begin{align}
+    &\Ga_{xx}^x
+    &&=
+    &&{-}\Ga_{yy}^x
+    &&=
+    &&\ps_x
+    &&=
+    &&2\Re\ps_z
+    \\
+    &\Ga_{xy}^x
+    &&
+    &&
+    &&=
+    &&\ps_y
+    &&=
+    &&2\Im\ps_z
+\end{align}
+More terms:
+\begin{align}
+    &\Ga_{x{-}}^x \Ga_{xx}^{-}
+    &&=
+    &&{-}\Ga_{x{-}}^x \Ga_{yy}^{-}
+    =
+    {-}\Ga_{y{-}}^x \Ga_{xy}^{-}
+    &&=
+    &&\ps_x^2 - \ps_y^2
+    &&=
+    &&4 \Re \ps_z^2
+    \\
+    &\Ga_{x{-}}^x \Ga_{xy}^{-}
+    =
+    \Ga_{y{-}}^x \Ga_{xx}^{-}
+    &&=
+    &&{-}\Ga_{y{-}}^x \Ga_{yy}^{-}
+    &&=
+    &&2 \ps_x \ps_y
+    &&=
+    &&{-}4 \Im \ps_z^2
+\end{align}
+Even more terms:
+\begin{align}
+    &\Ga_{xx,x}^x
+    &&=
+    &&{-}\Ga_{yy,x}^x
+    &&=
+    &&\ps_{xx}
+    &&
+    &&
+    \\
+    &\Ga_{xy,x}^x
+    =
+    \Ga_{xx,y}^x
+    &&=
+    &&{-}\Ga_{yy,y}^x
+    &&=
+    &&\ps_{xy}
+    &&
+    &&
+    \\
+    &\Ga_{xy,y}^x
+    &&
+    &&
+    &&=
+    &&\ps_{yy}
+    &&
+    &&
+\end{align}
+Coefficent array:
+\begin{align}
+    \begin{pmatrix}
+        \ps_{xx} & 3\ps_{xy} & 2\ps_{yy} - \ps_{xx} & -\ps_{xy}
+        \\
+        -\ps_{xy} & 2\ps_{xx} - \ps_{yy} & 3\ps_{xy} & \ps_{yy}
+    \end{pmatrix}
+\end{align}
+
+\begin{align}
+    E_0(z)
+    &=
+    p
+    \\
+    L_0(z)
+    &=
+    0
+    \\
+    E_1(z)
+    &=
+    L_1(z)
+    =
+    z
+    \\
+    E_2(z)
+    &=
+    -L_2(z)
+    =
+    -\ps_z \mult z^2
+    \\
+    E_3(z)
+    &=
+    \tfrac13
+    ( 4\ps_z^2 - \ps_{zz} ) \mult z^3
+    -
+    \tfrac1{12} \Delta\ps \mult z \abs{z}^2
+    \\
+    L_3(z)
+    &=
+    \tfrac13
+    ( 2\ps_z^2 + \ps_{zz} ) \mult z^3
+    +
+    \tfrac1{12} \Delta\ps \mult z \abs{z}^2
+\end{align}
+Exp up to order 3:
+\begin{align}
+    E(z)
+    &=
+    p
+    +
+    z
+    -
+    \ps_z \cdot z^2
+    +
+    \tfrac13
+    ( 4\ps_z^2 - \ps_{zz} ) \mult z^3
+    -
+    \tfrac1{12} \Delta\ps \mult z \abs{z}^2
+    +
+    O( \abs{z}^4 )
+    \\[3ex]
+    &=
+    p
+    +
+    z
+    -
+    z^2
+    \left(
+        \ps_z
+        -
+        \tfrac13( 4\ps_z^2 - \ps_{zz} ) \mult z
+        +
+        \tfrac1{12} \Delta\ps \mult \bar{z}
+    \right)
+    +
+    O( \abs{z}^4 )
+\end{align}
+Log up to order 3:
+\begin{align}
+    L(z-p)
+    &=
+    z
+    +
+    \ps_z \cdot z^2
+    +
+    \tfrac13
+    ( 2\ps_z^2 + \ps_{zz} ) \mult z^3
+    +
+    \tfrac1{12} \Delta\ps \mult z \abs{z}^2
+    +
+    O( \abs{z}^4 )
+    \\[3ex]
+    &=
+    z
+    +
+    z^2
+    \left(
+        \ps_z
+        +
+        \tfrac13( 2\ps_z^2 + \ps_{zz} ) \mult z
+        +
+        \tfrac1{12} \Delta\ps \mult \bar{z}
+    \right)
+    +
+    O( \abs{z}^4 )
+\end{align}
+
+\newpage
+Initial conditions:
+\begin{align}
+    E(0) 
+    &=
+    0
+    &&\text{(assumed without loss of generality)}
+    \\
+    E_z(0)
+    &=
+    1
+    &&\text{(from initial conditions)}
+    \\
+    E_{\bar{z}}(0)
+    &=
+    0
+    &&\text{(from initial conditions)}
+\end{align}
+Recurrence relations:
+\begin{align}
+    &E_{zz} + 2\ps_zE_z^2 &&\in O( \abs{z}^n )
+    &&\text{for all $ n \in \nrN $}
+    \\
+    &E_{z\bar{z}} + 2\ps_zE_zE_{\bar{z}} &&\in O( \abs{z}^n )
+    &&\text{for all $ n \in \nrN $}
+    \\
+    &E_{\bar{z}\bar{z}} + 2\ps_zE_{\bar{z}}^2 &&\in O( \abs{z}^n )
+    &&\text{for all $ n \in \nrN $}
+\end{align}
+Conclusions for $ z \to 0 $:
+\begin{align}
+    E_{zz}(0)
+    &=
+    -\ps_z(0)
+    \\
+    E_{z\bar{z}}(0)
+    &=
+    0
+    \\
+    E_{\bar{z}\bar{z}}(0)
+    &=
+    0
+\end{align}
+First derivatives:
+\begin{align}
+    E_{zzz} + 2\ps_{zz}E_z^2
+    +
+    4\ps_zE_zE_{zz} \in O(\abs{z}^n)
+    \quad\text{for all $ n \in \nrN $}
+    \\
+    E_{zz\bar{z}} + 2\ps_{z\bar{z}}E_z^2
+    +
+    4\ps_zE_zE_{z\bar{z}} \in O(\abs{z}^n)
+    \quad\text{for all $ n \in \nrN $}
+\end{align}
+Simplifying to:
+\begin{align}
+    E_{zzz} + 2\ps_{zz}E_z^2 - 8\ps_z^2E_z^3 \in O(\abs{z}^n)
+    \quad\text{for all $ n \in \nrN $}
+\end{align}
+$ z \to 0 $ yields
+\begin{align}
+    \left.\left( E_{zzz} + 2\ps_{zz} - 8\ps_z^2 \right)\right\rvert_{z=0}
+    &=
+    0
+    \\
+    \left.\left( E_{zz\bar{z}} + 2\ps_{z\bar{z}}E_z^2 \right)\right\rvert_{z=0}
+    &=
+    0
+\end{align}
+
+\begin{align}
+    &\ps_{xx} \cdot x^3
+    +
+    \ps_{xy} \cdot 3x^2y
+    +
+    ( 2\ps_{yy} - \ps_{xx} ) \cdot xy^2
+    +
+    (-\ps_{xy}) \cdot y^3
+    \\
+    &=
+    \underbrace{
+        \tfrac12( \ps_{xx} - \ps_{yy} ) ( x^3 - 3xy^2 )
+        +
+        \ps_{xy} ( 3xy^2 - y^3 )
+    }_{ {}  =  2\Re\left( \ps_{zz} \cdot z^3 \right) }
+    +
+    \underbrace{
+        \tfrac12(\ps_{xx}+\ps_{yy}) x ( x^2 + y^2 )
+    }_{ {}  =  \tfrac12 \Delta\ps \cdot x \abs{z}^2 }
+\end{align}
+
+\newpage
+Geodätengleichung (konstante Geschwindigkeit) für $ x $:
+\begin{align}
+    \ddot{x}^k
+    +
+    \Ga_{ij}^k \dot{x}^i \dot{x}^j
+    =
+    0
+\end{align}
+Zugehörige Paralleltransportgleichung
+für ein Vektorfeld $y$ entlang der Geodäten $x$:
+\begin{align}
+    \dot{y}^k  +  \Ga^k_{ij} \dot{x}^i y^j
+    =
+    0
+\end{align}
+Abgeleitete Geodätengleichung:
+\begin{align}
+    \dddot{x}^k
+    +
+    \left( \Ga^k_{ij,l} - 2\Ga^k_{mj}\Ga^m_{il} \right)
+    \dot{x}^i \dot{x}^j \dot{x}^l
+    =
+    0
+\end{align}
+
+\begin{align}
+    \left( \Ga_{ij,l}^k - 2\Ga_{mj}^k\Ga_{il}^m \right)
+    \dot{x}^i \dot{x}^j \dot{x}^l
+    =
+    \dot{x}^i \dot{x}^j \dot{x}^l \partial_l\Ga_{ij}^k
+    +
+    \dot{x}^i \Ga_{mi}^k \dot{x}^j \dot{x}^l \Ga_{jl}^m 
+    +
+    \dot{x}^i \dot{x}^j \Ga_{mj}^k \dot{x}^l \Ga_{il}^m 
+\end{align}
+Taylorformel bis zur 3ten Ordnung für die geodätische Exponentialabbildung
+am Punkt $ p $:
+\begin{align}
+    \exp_p \colon
+    y^k  \mto  p + y^k
+    -
+    \Ga^k_{ij} \frac{y^i y^j}{2}
+    +
+    \left( 2\Ga^k_{mj}\Ga^m_{il} - \Ga^k_{ij,l} \right)
+    \frac{ y^i y^j y^l }{6}
+    +
+    O(|y|^4)
+\end{align}
+Taylorformel bis zur 2ten Ordnung des geodätischen Logarithmus
+in einer Umgebung des Punktes $ p $:
+\begin{align}
+    p + y^k  \mto  y^k + \Ga^k_{ij} \frac{y^iy^j}{2}
+\end{align}
+Taylorformel bis zur 3ten Ordnung des geodätischen Logarithmus
+in einer Umgebung des Punktes $ p $:
+\begin{align}
+    \log_p \colon
+    p + y^k  \mto  y^k + \Ga^k_{ij} \frac{y^iy^j}{2}
+    -
+    \left( \Ga^k_{mj}\Ga^m_{il} + \Ga^k_{ij,l} \right)\frac{ y^i y^j y^l }{6}
+    +
+    O(|y|^4)
+\end{align}
